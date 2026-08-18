@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ערכת סדנת Copilot · גולן תעשיות</title>
+<meta name="description" content="ערכת העבודה של סדנאות Microsoft Copilot בגולן תעשיות — הורדה, תרגילים וספריית פרומפטים.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<style>
+  :root{
+    --bg:#f6f8fb; --ink:#1b2333; --muted:#5b667c; --line:#dfe5ee;
+    --card:#ffffff; --accent:#0f6cbd; --teal:#118c8c; --dark:#1b2a4a;
+    --shade:#eef3f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#12161f; --ink:#eef1f6; --muted:#9aa5b8; --line:#26303f;
+           --card:#1a212c; --dark:#0d1420; --shade:#1f2836; }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+
+  header{background:var(--dark);color:#eef2f8;padding:54px 0 46px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset-inline-start:-90px;top:-130px;width:360px;height:360px;
+    border-radius:50%;background:rgba(15,108,189,.18)}
+  .eyebrow{color:#5ec8c8;font-size:14px;font-weight:700;letter-spacing:.06em;margin-bottom:10px}
+  header h1{font-size:clamp(27px,5vw,42px);line-height:1.22;margin-bottom:12px;position:relative}
+  header p{color:#b9c4d6;font-size:17px;max-width:620px;position:relative}
+
+  section{padding:42px 0}
+  h2{font-size:22px;margin-bottom:6px}
+  .lead{color:var(--muted);margin-bottom:22px}
+
+  .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;
+    display:flex;flex-direction:column}
+  .pick .tag{display:inline-block;align-self:flex-start;background:rgba(17,140,140,.13);color:var(--teal);
+    font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px;margin-bottom:10px}
+  .pick h3{font-size:19px;margin-bottom:6px}
+  .pick p{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .pick ul{list-style:none;margin:0 0 18px;padding:0;flex:1}
+  .pick li{color:var(--muted);font-size:14.5px;padding-inline-start:18px;position:relative;margin-bottom:5px}
+  .pick li::before{content:"·";position:absolute;inset-inline-start:4px;color:var(--accent);font-weight:900}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);
+    color:#fff;text-decoration:none;padding:13px 22px;border-radius:10px;font-size:16px;font-weight:700;
+    transition:transform .15s, box-shadow .15s;box-shadow:0 4px 14px rgba(15,108,189,.26)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,108,189,.34)}
+  .size{display:block;color:var(--muted);font-size:13px;margin-top:9px;text-align:center}
+
+  .steps{counter-reset:s;display:grid;gap:13px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:17px 20px;
+    display:flex;gap:16px;align-items:flex-start}
+  .step .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .step b{display:block;margin-bottom:2px}
+  .step span{color:var(--muted);font-size:15px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:17px 19px}
+  .card h4{font-size:15.5px;margin-bottom:5px}
+  .card p{color:var(--muted);font-size:14.5px}
+
+  .note{background:var(--shade);border:1px solid var(--line);border-inline-start:3px solid var(--accent);
+    border-radius:10px;padding:16px 20px;color:var(--muted);font-size:15px;margin-bottom:14px}
+  .note b{color:var(--ink)}
+  .note.warn{border-inline-start-color:#c98a1a}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--muted);font-size:14px;text-align:center}
+  code{background:rgba(127,127,127,.15);padding:2px 7px;border-radius:5px;font-size:13.5px;
+    font-family:Consolas,monospace;direction:ltr;display:inline-block}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">גולן תעשיות</div>
+    <h1>ערכת סדנת Microsoft&nbsp;Copilot</h1>
+    <p>כל מה שעברנו בסדנה, ארוז לתיקייה אחת: המצגת, חוברת המשתתף, ספריית הפרומפטים וכל התרגילים עם קבצי הדוגמה שלהם. הורידו את הערכה של הסדנה שהייתם בה.</p>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2>בחרו את הערכה שלכם</h2>
+  <p class="lead">אם אתם לא בטוחים — סדנה A היא Copilot Chat, סדנה B היא גם Copilot בתוך אפליקציות Office.</p>
+  <div class="picks">
+
+    <div class="pick">
+      <span class="tag">סדנה A</span>
+      <h3>Copilot בסיסי</h3>
+      <p>העבודה מול Copilot Chat עצמו — מהממשק ועד סוכנים.</p>
+      <ul>
+        <li>מצגת מלאה (38 שקופיות)</li>
+        <li>חוברת משתתף וספריית פרומפטים</li>
+        <li>13 תרגילים עם קבצי דוגמה</li>
+        <li>ממשק · פרומפטינג · פרסונליזציה · קבצים · מודלים · Pages · סוכנים</li>
+      </ul>
+      <a class="btn" href="copilot-golan-kit-A.zip" download>⬇ הורדת ערכת סדנה A</a>
+      <span class="size">קובץ ZIP · כ-390KB</span>
+    </div>
+
+    <div class="pick">
+      <span class="tag">סדנה B</span>
+      <h3>Copilot Pro / M365 Copilot</h3>
+      <p>המסע המלא: כל תוכן סדנה A, ובנוסף Copilot בתוך Office.</p>
+      <ul>
+        <li>מצגת מלאה (49 שקופיות)</li>
+        <li>חוברת משתתף וספריית פרומפטים לפי אפליקציה</li>
+        <li>24 תרגילים עם קבצי דוגמה</li>
+        <li>בלוק Excel מורחב · Word · PowerPoint · Outlook · Teams · תרגיל מקצה לקצה</li>
+      </ul>
+      <a class="btn" href="copilot-golan-kit-B.zip" download>⬇ הורדת ערכת סדנה B</a>
+      <span class="size">קובץ ZIP · כ-740KB</span>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>איך מתחילים</h2>
+  <p class="lead">שלושה צעדים, כשלוש דקות.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div>
+      <b>מחלצים את התיקייה</b>
+      <span>שמרו אותה במקום קבוע במחשב — לא בתוך תיקיית ההורדות, כדי שהקבצים לא ילכו לאיבוד.</span>
+    </div></div>
+    <div class="step"><div class="n">2</div><div>
+      <b>פותחים את רשימת התרגילים</b>
+      <span>הקובץ <code>תרגילים/00_רשימת_תרגילים.md</code> הוא האינדקס: מה כל תרגיל, לאיזו סדנה הוא שייך, ואיזה קובץ מצורף אליו.</span>
+    </div></div>
+    <div class="step"><div class="n">3</div><div>
+      <b>בוחרים תרגיל ומתחילים</b>
+      <span>בכל תיקיית תרגיל יש <code>הוראות.docx</code> עם מטרה, שלבי עבודה ופרומפטים מוכנים להעתקה — ולצידו קובץ הדוגמה.</span>
+    </div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>מה יש בערכה</h2>
+  <p class="lead">כל תרגיל עומד בפני עצמו. אפשר להתחיל מאיפה שרלוונטי לכם.</p>
+  <div class="grid">
+    <div class="card"><h4>ממשק וגלריית הנחיות</h4><p>סיור במסך, מצבי ההפעלה, ותבניות פרומפט מוכנות לפי תחום.</p></div>
+    <div class="card"><h4>פרומפטינג ואיטרציה</h4><p>מסגרת ארבעת הרכיבים: משימה, הקשר, פורמט וטון — ואיך משפרים תשובה.</p></div>
+    <div class="card"><h4>פרסונליזציה וזיכרון</h4><p>לספר ל-Copilot מי אתם, כדי שיפסיק לענות תשובות גנריות.</p></div>
+    <div class="card"><h4>קבצים בתוך הצ'אט</h4><p>גוררים Excel או Word לשיחה ושואלים עליו בשפה עסקית.</p></div>
+    <div class="card"><h4>Pages</h4><p>מהתשובה בצ'אט למסמך שאפשר לערוך נקודתית ולייצא ל-Word.</p></div>
+    <div class="card"><h4>סוכנים</h4><p>בניית עוזר ייעודי חוזר ב-Agent Builder, בלי רישיון נוסף.</p></div>
+    <div class="card"><h4>בלוק Excel <small>(סדנה B)</small></h4><p>ניתוח ותובנות, גרפים וטבלאות ציר, VLOOKUP ופונקציות — על שני גיליונות אמיתיים.</p></div>
+    <div class="card"><h4>Office מקצה לקצה <small>(סדנה B)</small></h4><p>Word, PowerPoint, Outlook ו-Teams, ותרגיל שמעביר קובץ אחד דרך כולם.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="note">
+    <b>Copilot ב-Excel דורש קובץ בענן.</b> לפני שמתחילים את תרגילי ה-Excel, שמרו את קובצי התרגול ב-OneDrive או ב-SharePoint. על קובץ ששמור רק במחשב — חלונית Copilot לא תיפתח.
+  </div>
+  <div class="note warn">
+    <b>Cowork תלוי ברישוי.</b> היכולת בחיוב לפי צריכה ואינה כלולה אוטומטית בכל רישיון M365 Copilot. בערכה היא יושבת בנספח נפרד, כך שאם היא לא מופעלת אצלכם — פשוט דלגו עליה. כל השאר עומד בפני עצמו.
+  </div>
+  <div class="note">
+    <b>כלל הזהב.</b> Copilot הוא חלק מה-Tenant של M365 של גולן תעשיות, ולכן מידע ארגוני נשאר בתוך הארגון. אל תדביקו מידע ארגוני בכלים חיצוניים כמו Gemini, Claude או ChatGPT — עובדים בתוך Copilot בלבד.
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    נבנה עבור סדנאות Microsoft Copilot בגולן תעשיות · מנחה: קווין<br>
+    כל הנתונים בקבצי התרגול שבערכה בדיוניים ונוצרו לצורכי תרגול בלבד.
+  </div>
+</footer>
+
+</body>
+</html>
